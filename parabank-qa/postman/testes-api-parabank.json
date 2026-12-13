@@ -1,0 +1,116 @@
+{
+  "info": {
+    "name": "ParaBank - Consultas de API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Consultas de contas próprias. Rotas propostas a validar no OpenAPI. Não executadas."
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://parabank.parasoft.com/parabank/services/bank"
+    },
+    {
+      "key": "conta_id",
+      "value": ""
+    },
+    {
+      "key": "cliente_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "API001 - Consultar conta própria",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "if (!pm.collectionVariables.get('conta_id') || !pm.collectionVariables.get('cliente_id')) { throw new Error('Informe IDs das suas próprias contas de teste'); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 200 e contrato JSON', () => { pm.response.to.have.status(200); const d = pm.response.json(); pm.expect(String(d.id)).to.eql(pm.collectionVariables.get('conta_id')); pm.expect(d.balance).to.be.a('number'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/accounts/{{conta_id}}"
+      }
+    },
+    {
+      "name": "API002 - Consultar contas do cliente",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "if (!pm.collectionVariables.get('conta_id') || !pm.collectionVariables.get('cliente_id')) { throw new Error('Informe IDs das suas próprias contas de teste'); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 200 e contrato JSON', () => { pm.response.to.have.status(200); const d = pm.response.json(); pm.expect(d).to.be.an('array'); pm.expect(d.some(a => String(a.id) === pm.collectionVariables.get('conta_id'))).to.eql(true); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/customers/{{cliente_id}}/accounts"
+      }
+    },
+    {
+      "name": "API003 - Consultar histórico",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "if (!pm.collectionVariables.get('conta_id') || !pm.collectionVariables.get('cliente_id')) { throw new Error('Informe IDs das suas próprias contas de teste'); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 200 e contrato JSON', () => { pm.response.to.have.status(200); const d = pm.response.json(); pm.expect(d).to.be.an('array'); d.forEach(t => { pm.expect(String(t.accountId)).to.eql(pm.collectionVariables.get('conta_id')); pm.expect(t.amount).to.be.a('number'); }); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/accounts/{{conta_id}}/transactions"
+      }
+    }
+  ]
+}
