@@ -16,7 +16,7 @@ Cypress, JavaScript, Postman, Git e GitHub Actions.
 - [x] 3 consultas de API no Postman
 - [x] Modelo de classificação de bugs
 - [x] Pipeline manual
-- [ ] Execução e evidências
+
 
 ## Estrutura
 - [Plano de testes](docs/plano-de-testes.md)
@@ -32,6 +32,6 @@ Node.js 22 e npm. Instale com `npm install`. Execute `npm test`, `npm run teste:
 Importe a collection no Postman e informe IDs de cliente e conta pertencentes exclusivamente à sua massa fictícia. Confira as rotas no OpenAPI antes de executar. Não publique IDs nem credenciais.
 
 ## Status e limitações
-Nenhum teste funcional executado. Seletores, rotas REST e regras de negócio são propostas a validar. CT006, CT016 e CT017 permanecem planejados para ambiente isolado; não são contabilizados como automação. Não há bugs confirmados. Os exemplos de triagem são hipotéticos. A rejeição de valores inválidos e saldo insuficiente é hipótese de negócio. O projeto não garante cobertura de concorrência nem idempotência no servidor. Screenshots e vídeos desativados por padrão para evitar exposição de dados em ambiente público.
+Nenhum teste funcional executado. Seletores, rotas REST e regras de negócio são propostas a validar. CT006, CT016 e CT017 permanecem planejados para ambiente isolado; não são contabilizados como automação. Não há bugs confirmados. Os exemplos de triagem são hipotéticos. A rejeição de valores inválidos e saldo insuficiente é hipótese de negócio. O projeto não garante cobertura de concorrência nem idempotência no servidor.
 
 Breno Neves - Analista de Qualidade de Software (QA)
